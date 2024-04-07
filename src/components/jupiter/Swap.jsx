@@ -4,6 +4,7 @@ import { VersionedTransaction, Connection } from "@solana/web3.js";
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { ArrowRightIcon } from "@heroicons/react/24/solid";
+import { AssetBox } from "./AssetBox";
 
 export function SwapWidget({ from, to, fromAmount }) {
   const fromAsset = getAssetByName(from);
@@ -39,7 +40,7 @@ export function SwapWidget({ from, to, fromAmount }) {
   }
 
   async function signAndSendTransaction() {
-    console.log("Sign and send transaction done")
+    console.log("Sign and send transaction done");
     if (!wallet.connected || !wallet.signTransaction) {
       console.error(
         "Wallet is not connected or does not support signing transactions"
@@ -91,9 +92,9 @@ export function SwapWidget({ from, to, fromAmount }) {
     }
   }
 
-  useEffect(()=>{
-    getQuote(fromAmount)
-  }, [])
+  useEffect(() => {
+    getQuote(fromAmount);
+  }, []);
 
   return (
     <div className="bg-slate-700 rounded-xl px-6 py-3 flex flex-col items-center space-y-4">
@@ -117,25 +118,8 @@ export function SwapWidget({ from, to, fromAmount }) {
       </button>
       <div className="flex space-x-2 justify-center">
         <div className="text-sm">Powered by Jupiter</div>
-        <Image src="/jupiter-logo.svg" width={16} height={16}/>
+        <Image src="/jupiter-logo.svg" width={16} height={16} />
       </div>
-    </div>
-  );
-}
-
-function AssetBox({img, amount, name}){
-  const roundedAmount = parseFloat(amount).toFixed(4);
-  return (
-    <div className="flex bg-[#17183C] px-2 py-1 rounded border border-violet-300 items-center justify-center space-x-2">
-      <Image
-        src={img}
-        alt=""
-        className="h-6 w-6 rounded-full"
-        width={32}
-        height={32}
-      />
-      <div className="font-semibold">{roundedAmount}</div>
-      <div className="">{name}</div>
     </div>
   );
 }
